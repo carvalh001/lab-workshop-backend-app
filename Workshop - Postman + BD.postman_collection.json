@@ -1,0 +1,496 @@
+{
+	"info": {
+		"_postman_id": "9ebe1f09-22c5-453d-8544-9e675399cf83",
+		"name": "Workshop - Postman + BD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9473381"
+	},
+	"item": [
+		{
+			"name": "Cadastrar usuário",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nome\": \"Teste Usuario\",\r\n    \"email\": \"teste@exemplo.com\",\r\n    \"senha\": \"senha123\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"auth",
+						"register"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"http://localhost:8000/auth/register\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"nome\": \"Teste Usuario\",\r\n    \"email\": \"teste@exemplo.com\",\r\n    \"senha\": \"senha123\"\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Listar usuários",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/usuarios/?skip=0&limit=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"usuarios",
+						""
+					],
+					"query": [
+						{
+							"key": "skip",
+							"value": "0"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/usuarios/?skip=0&limit=10\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Atualizar usuário - nome",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nome\": \"João da Silva Atualizado\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/usuarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"usuarios",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl -X PUT \"http://localhost:8000/usuarios/1\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"nome\": \"João da Silva Atualizado\"\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Atualizar usuário - nome e email",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nome\": \"João da Silva\",\r\n    \"email\": \"joao.silva.novo@exemplo.com\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/usuarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"usuarios",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl -X PUT \"http://localhost:8000/usuarios/1\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"nome\": \"João da Silva\",\r\n    \"email\": \"joao.silva.novo@exemplo.com\"\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Atualizar usuário - senha",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"senha\": \"novasenha456\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/usuarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"usuarios",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl -X PUT \"http://localhost:8000/usuarios/1\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"senha\": \"novasenha456\"\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Excluir usuário",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/usuarios/6",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"usuarios",
+						"6"
+					]
+				},
+				"description": "Generated from cURL: curl -X DELETE \"http://localhost:8000/usuarios/6\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Recarregar saldo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"usuario_id\": 1,\r\n    \"valor\": 150.00\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/recargas/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"recargas",
+						""
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"http://localhost:8000/recargas/\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"usuario_id\": 1,\r\n    \"valor\": 150.00\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Listar recargas",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/recargas/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"recargas",
+						""
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/recargas/\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Listar recargas por usuário - query",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/recargas/?usuario_id=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"recargas",
+						""
+					],
+					"query": [
+						{
+							"key": "usuario_id",
+							"value": "1"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/recargas/?usuario_id=1\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Listar recargas por usuário - path",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/recargas/usuario/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"recargas",
+						"usuario",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/recargas/usuario/1\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Realizar compra com um usuário",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"usuario_id\": 1,\r\n    \"descricao\": \"Livro de Python\",\r\n    \"valor\": 45.90\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/compras/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"compras",
+						""
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"http://localhost:8000/compras/\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"usuario_id\": 1,\r\n    \"descricao\": \"Livro de Python\",\r\n    \"valor\": 45.90\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Realizar compra - saldo insuficiente",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"usuario_id\": 4,\r\n    \"descricao\": \"Produto caro\",\r\n    \"valor\": 1000.00\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8000/compras/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"compras",
+						""
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"http://localhost:8000/compras/\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d '{\r\n    \"usuario_id\": 4,\r\n    \"descricao\": \"Produto caro\",\r\n    \"valor\": 1000.00\r\n  }'"
+			},
+			"response": []
+		},
+		{
+			"name": "Listar todas as compras",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/compras/?skip=0&limit=10",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"compras",
+						""
+					],
+					"query": [
+						{
+							"key": "skip",
+							"value": "0"
+						},
+						{
+							"key": "limit",
+							"value": "10"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/compras/?skip=0&limit=10\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Listar todas as compras por usuário",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/compras/?usuario_id=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"compras",
+						""
+					],
+					"query": [
+						{
+							"key": "usuario_id",
+							"value": "2"
+						}
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/compras/?usuario_id=2\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar extrato de usuário",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/extrato/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"extrato",
+						"1"
+					]
+				},
+				"description": "Generated from cURL: curl -X GET \"http://localhost:8000/extrato/1\" \\\r\n  -H \"accept: application/json\""
+			},
+			"response": []
+		}
+	]
+}
